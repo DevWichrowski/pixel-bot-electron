@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pixel Bot</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="overlay">
+    <!-- Header -->
+    <div class="header" id="header">
+      <span class="deco">◆◇◆</span>
+      <span class="title">PIXEL BOT</span>
+      <span class="version">v2</span>
+      <button class="close-btn" id="closeBtn">[X]</button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab active" data-tab="status">◈ STATUS</button>
+      <button class="tab" data-tab="config">⚙ CONFIG</button>
+    </div>
+
+    <!-- Status Tab -->
+    <div class="tab-content active" id="status-tab">
+      <!-- Status Panel -->
+      <div class="panel status-panel">
+        <span class="status-dot" id="statusDot"></span>
+        <span class="status-text" id="statusText">Ready</span>
+      </div>
+
+      <!-- Vitals Section -->
+      <div class="section-header">══ ♥ VITALS ═══════════</div>
+      <div class="panel">
+        <div class="vital-row">
+          <span class="vital-label hp">♥ HP:</span>
+          <span class="vital-value" id="hpValue">---/---</span>
+        </div>
+        <div class="vital-row">
+          <span class="vital-label mana">◆ MP:</span>
+          <span class="vital-value" id="manaValue">---/---</span>
+        </div>
+      </div>
+
+      <!-- Controls Section -->
+      <div class="section-header">══ ⚔ CONTROLS ════════</div>
+      <div class="panel">
+        <div class="control-row">
+          <label class="toggle">
+            <input type="checkbox" id="healEnabled" checked>
+            <span class="toggle-label hp">✚ Heal</span>
+          </label>
+          <span class="threshold-group">
+            @<input type="text" class="threshold-input" id="healThreshold" value="75">%
+          </span>
+        </div>
+        <div class="control-row">
+          <label class="toggle">
+            <input type="checkbox" id="criticalEnabled" checked>
+            <span class="toggle-label critical">⚡ Crit</span>
+          </label>
+          <span class="threshold-group">
+            @<input type="text" class="threshold-input" id="criticalThreshold" value="50">%
+          </span>
+        </div>
+        <div class="control-row">
+          <label class="toggle">
+            <input type="checkbox" id="manaEnabled" checked>
+            <span class="toggle-label mana">◆ Mana</span>
+          </label>
+          <span class="threshold-group">
+            @<input type="text" class="threshold-input" id="manaThreshold" value="60">%
+          </span>
+        </div>
+      </div>
+
+      <!-- Extras Section -->
+      <div class="section-header">══ ★ EXTRAS ══════════</div>
+      <div class="panel">
+        <div class="control-row">
+          <label class="toggle">
+            <input type="checkbox" id="eaterEnabled">
+            <span class="toggle-label eater">※ Eater</span>
+          </label>
+          <span class="hotkey-display" id="eaterHotkeyDisplay">[]]</span>
+        </div>
+        <div class="control-row">
+          <label class="toggle">
+            <input type="checkbox" id="hasteEnabled">
+            <span class="toggle-label haste">» Haste</span>
+          </label>
+          <span class="hotkey-display" id="hasteHotkeyDisplay">[x]</span>
+        </div>
+        <div class="control-row">
+          <label class="toggle">
+            <input type="checkbox" id="skinnerEnabled">
+            <span class="toggle-label skinner">† Skin</span>
+          </label>
+          <span class="hotkey-display" id="skinnerHotkeyDisplay">[[]</span>
+        </div>
+      </div>
+
+      <!-- Start Button -->
+      <div class="button-container">
+        <button class="pixel-btn start" id="startBtn">▶ START</button>
+      </div>
+
+      <!-- Error -->
+      <div class="error-text" id="errorText"></div>
+    </div>
+
+    <!-- Config Tab -->
+    <div class="tab-content" id="config-tab">
+      <!-- Regions Section -->
+      <div class="section-header">══ ◎ REGIONS ═════════</div>
+      <div class="panel">
+        <div class="config-row">
+          <span class="config-label hp">♥ HP Region</span>
+          <button class="pixel-btn small" id="selectHPBtn">SELECT</button>
+        </div>
+        <div class="region-status" id="hpRegionStatus">✗ Not set</div>
+        <div class="config-row">
+          <span class="config-label mana">◆ Mana Region</span>
+          <button class="pixel-btn small" id="selectManaBtn">SELECT</button>
+        </div>
+        <div class="region-status" id="manaRegionStatus">✗ Not set</div>
+      </div>
+
+      <!-- Food Section -->
+      <div class="section-header">══ ※ FOOD ════════════</div>
+      <div class="panel">
+        <div class="config-row">
+          <span class="config-label">Type:</span>
+          <select id="foodType">
+            <option value="fire_mushroom">Fire Mushroom</option>
+            <option value="brown_mushroom">Brown Mushroom</option>
+          </select>
+        </div>
+        <div class="config-row">
+          <span class="config-label">Key:</span>
+          <input type="text" class="hotkey-input" id="eaterHotkey" value="]">
+        </div>
+      </div>
+
+      <!-- Potion Mode Section -->
+      <div class="section-header">══ ⚡ POTION MODE ═════</div>
+      <div class="panel">
+        <div class="control-row">
+          <label class="toggle">
+            <input type="checkbox" id="criticalIsPotion">
+            <span class="toggle-label critical">⚡ Crit is Potion</span>
+          </label>
+        </div>
+        <div class="hint">Priority: Crit > Mana</div>
+      </div>
+
+      <!-- Hotkeys Section -->
+      <div class="section-header">══ ♪ HOTKEYS ═════════</div>
+      <div class="panel">
+        <div class="hotkey-row">
+          <span>✚ Heal:</span>
+          <input type="text" class="hotkey-input" id="healHotkey" value="F1">
+        </div>
+        <div class="hotkey-row">
+          <span>⚡ Crit:</span>
+          <input type="text" class="hotkey-input" id="criticalHotkey" value="F2">
+        </div>
+        <div class="hotkey-row">
+          <span>◆ Mana:</span>
+          <input type="text" class="hotkey-input" id="manaHotkey" value="F4">
+        </div>
+        <div class="hotkey-row">
+          <span>» Haste:</span>
+          <input type="text" class="hotkey-input" id="hasteHotkey" value="x">
+        </div>
+        <div class="hotkey-row">
+          <span>† Skin:</span>
+          <input type="text" class="hotkey-input" id="skinnerHotkey" value="[">
+        </div>
+      </div>
+
+      <!-- Reset Button -->
+      <div class="button-container">
+        <button class="pixel-btn warning" id="resetBtn">🔄 RESET CONFIG</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+{
+  "name": "pixel-bot-electron",
+  "version": "2.1.0",
+  "description": "Windows Tibia pixel bot - auto-heal, mana, eater, haste, skinner",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win",
+    "build:portable": "electron-builder --win portable",
+    "build:installer": "electron-builder --win nsis"
+  },
+  "author": "PixelBot",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  },
+  "dependencies": {
+    "electron-store": "^8.1.0",
+    "screenshot-desktop": "^1.15.0",
+    "tesseract.js": "^5.0.4",
+    "jimp": "^0.22.12"
+  },
+  "optionalDependencies": {
+    "robotjs": "^0.6.0"
+  },
+  "build": {
+    "appId": "com.pixelbot.tibia",
+    "productName": "Pixel Bot",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "assets/icon.ico"
+    }
+  }
+}

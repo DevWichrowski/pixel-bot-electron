@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Region</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: rgba(0, 0, 0, 0.4);
+            cursor: crosshair;
+            overflow: hidden;
+            font-family: 'Consolas', monospace;
+        }
+
+        .instructions {
+            position: fixed;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            z-index: 1000;
+        }
+
+        .selection-box {
+            position: fixed;
+            border: 3px solid #00f0ff;
+            background: rgba(0, 240, 255, 0.1);
+            pointer-events: none;
+            display: none;
+        }
+
+        .selection-box::after {
+            content: attr(data-size);
+            position: absolute;
+            top: -25px;
+            left: 0;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 2px 8px;
+            font-size: 12px;
+            border-radius: 3px;
+            white-space: nowrap;
+        }
+
+        .selection-box.active {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="instructions">Click and drag to select region. Press ESC to cancel.</div>
+    <div class="selection-box" id="selectionBox"></div>
+
+    <script>
+        const selectionBox = document.getElementById('selectionBox');
+        let startX = 0;
+        let startY = 0;
+        let isDragging = false;
+
+        document.addEventListener('mousedown', (e) => {
+            startX = e.clientX;
+            startY = e.clientY;
+            isDragging = true;
+
+            selectionBox.style.left = startX + 'px';
+            selectionBox.style.top = startY + 'px';
+            selectionBox.style.width = '0px';
+            selectionBox.style.height = '0px';
+            selectionBox.classList.add('active');
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+
+            const currentX = e.clientX;
+            const currentY = e.clientY;
+
+            const left = Math.min(startX, currentX);
+            const top = Math.min(startY, currentY);
+            const width = Math.abs(currentX - startX);
+            const height = Math.abs(currentY - startY);
+
+            selectionBox.style.left = left + 'px';
+            selectionBox.style.top = top + 'px';
+            selectionBox.style.width = width + 'px';
+            selectionBox.style.height = height + 'px';
+            selectionBox.dataset.size = `${width} × ${height}`;
+        });
+
+        document.addEventListener('mouseup', (e) => {
+            if (!isDragging) return;
+            isDragging = false;
+
+            const currentX = e.clientX;
+            const currentY = e.clientY;
+
+            const left = Math.min(startX, currentX);
+            const top = Math.min(startY, currentY);
+            const width = Math.abs(currentX - startX);
+            const height = Math.abs(currentY - startY);
+
+            if (width > 10 && height > 10) {
+                // Valid selection
+                window.electronAPI.sendRegionSelected({
+                    x: Math.round(left),
+                    y: Math.round(top),
+                    width: Math.round(width),
+                    height: Math.round(height)
+                });
+            } else {
+                // Too small, cancel
+                window.electronAPI.sendRegionCancelled();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                window.electronAPI.sendRegionCancelled();
+            }
+        });
+    </script>
+</body>
+
+</html>
